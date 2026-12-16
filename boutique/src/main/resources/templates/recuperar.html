@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container py-5">
+    <section class="panel-claro p-4 col-lg-8 mx-auto">
+        <h1 class="h2">Recuperar contraseña</h1>
+        <p class="alert alert-success" th:if="${param.solicitado}">Si el correo pertenece a una clienta, revisá tu bandeja de entrada y la carpeta de spam. El enlace dura 15 minutos.</p>
+        <p class="alert alert-danger" th:if="${param.error}">Ingresá un correo válido.</p>
+        <p class="alert alert-warning" th:if="${param.invalido}">El enlace venció o ya no es válido. Solicitá otro.</p>
+        <form th:action="@{/auth/recuperar}" method="post">
+            <label for="correo">Correo de tu cuenta</label>
+            <input id="correo" class="form-control my-3" type="email" name="correo" autocomplete="email" maxlength="254" required>
+            <button class="btn btn-dark">Enviar enlace</button>
+        </form>
+        <a class="d-inline-block mt-3 link-dark" th:href="@{/cuenta}">Volver a mi cuenta</a>
+    </section>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>
