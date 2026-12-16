@@ -3,6 +3,8 @@ package com.boutique.controller;
 import com.boutique.service.CategoriaService;
 import com.boutique.service.CarritoService;
 import com.boutique.service.ProductoService;
+import com.boutique.service.DeseoService;
+import java.security.Principal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +21,7 @@ public class CatalogoController {
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
     private final CarritoService carritoService;
+    private final DeseoService deseos;
 
     @GetMapping
     public String listado(Model model) {
@@ -56,6 +59,7 @@ public class CatalogoController {
 
     @GetMapping("/producto/{idProducto}")
     public String detalle(
+            Principal usuario,
             @PathVariable Integer idProducto,
             Model model) {
 
@@ -80,6 +84,7 @@ public class CatalogoController {
                         .toList();
 
         model.addAttribute("producto", producto);
+        model.addAttribute("guardado", usuario != null && deseos.guardado(usuario.getName(), idProducto));
         model.addAttribute("variantes", carritoService.opciones(idProducto));
         model.addAttribute("recomendados", recomendados);
 

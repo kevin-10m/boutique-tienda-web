@@ -37,6 +37,14 @@
                         Producto
                     </h1>
 
+                    <div class="mb-3" th:unless="${esAdmin}">
+                        <a th:if="${correoActual.isEmpty()}" th:href="@{/cuenta}" class="link-dark">♡ Ingresá para guardar esta prenda</a>
+                        <a th:if="${guardado}" th:href="@{/cuenta/deseos}" class="link-dark">♥ Ver en mi lista de deseos</a>
+                        <form th:if="${!correoActual.isEmpty() and !guardado}" method="post"
+                              th:action="@{/cuenta/deseos/{id}(id=${producto.idProducto})}">
+                            <button class="btn btn-outline-dark rounded-pill">♡ Guardar en mi lista de deseos</button>
+                        </form>
+                    </div>
                     <h3 class="detalle-precio">
                         <span th:replace="~{general/fragmentos :: precio(${producto})}"></span>
                     </h3>
