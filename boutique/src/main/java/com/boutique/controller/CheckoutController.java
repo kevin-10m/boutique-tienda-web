@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/checkout")
 public class CheckoutController {
-    private static final List<String> PROVINCIAS = List.of("San José", "Alajuela", "Cartago",
+    static final List<String> PROVINCIAS = List.of("San José", "Alajuela", "Cartago",
             "Heredia", "Guanacaste", "Puntarenas", "Limón");
 
     private final CarritoService carrito;
