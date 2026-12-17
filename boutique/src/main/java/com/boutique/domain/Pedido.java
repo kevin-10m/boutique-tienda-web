@@ -70,4 +70,9 @@ public class Pedido {
 
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
     private List<DetallePedido> detalles = new ArrayList<>();
+
+    /** HU-23: la clienta puede cancelar mientras el pago no haya sido verificado. */
+    public boolean isCancelablePorClienta() {
+        return estado == EstadoPedido.PENDIENTE_VERIFICACION;
+    }
 }

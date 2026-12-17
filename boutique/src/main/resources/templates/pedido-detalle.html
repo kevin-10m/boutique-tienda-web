@@ -8,6 +8,8 @@
     <h1 class="titulo-catalogo mt-3" th:text="|Pedido ${pedido.numero}|"></h1>
     <p class="text-muted" th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></p>
 
+    <p class="alert alert-success" role="status" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p class="alert alert-danger" role="alert" th:if="${errorPedido}" th:text="${errorPedido}"></p>
     <p class="alert alert-secondary" th:if="${pedido.estado.name() == 'CANCELADO'}">Este pedido fue cancelado.</p>
     <ol class="linea-estados my-4" th:unless="${pedido.estado.name() == 'CANCELADO'}">
         <li th:each="paso : ${pasos}" th:classappend="${paso.ordinal() le pedido.estado.ordinal()} ? 'completado'"
@@ -51,7 +53,38 @@
                 <p class="mb-0" th:text="|Pago: ${pedido.metodoPago.etiqueta}|"></p>
                 <p class="mb-0" th:if="${pedido.comprobante}" th:text="|Comprobante: ${pedido.comprobante}|"></p>
             </div>
+
+            <!-- HU-23: solo los pedidos pendientes de verificación se pueden cancelar. -->
+            <div class="panel-claro p-4 mt-4" th:if="${pedido.cancelablePorClienta}">
+                <h2 class="h6 titulo-resumen">¿Cambiaste de idea?</h2>
+                <p class="small text-muted">Podés cancelar este pedido mientras el pago esté pendiente de verificación.
+                    Las prendas vuelven a estar disponibles en la tienda.</p>
+                <button type="button" class="btn btn-outline-dark rounded-0 w-100"
+                        data-bs-toggle="modal" data-bs-target="#confirmarCancelacion">CANCELAR PEDIDO</button>
+            </div>
         </section>
+    </div>
+
+    <div class="modal fade" id="confirmarCancelacion" tabindex="-1" aria-labelledby="tituloCancelacion" aria-hidden="true"
+         th:if="${pedido.cancelablePorClienta}">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 titulo-resumen" id="tituloCancelacion">Cancelar pedido</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">¿Querés cancelar el pedido <strong th:text="${pedido.numero}"></strong>?
+                        Esta acción no se puede deshacer.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-dark rounded-0" data-bs-dismiss="modal">VOLVER</button>
+                    <form th:action="@{/pedidos/{n}/cancelar(n=${pedido.numero})}" method="post">
+                        <button class="btn btn-dark rounded-0">SÍ, CANCELAR</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 </main>
 <footer th:replace="~{general/fragmentos :: footer}"></footer>
