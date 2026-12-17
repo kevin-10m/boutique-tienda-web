@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html th:lang="${#locale.language}" xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 
     <head th:replace="~{general/fragmentos :: head}"></head>
@@ -17,7 +17,7 @@
                 </p>
 
                 <h1 class="titulo-catalogo">
-                    Buscar productos
+                    [[#{buscar.titulo}]]
                 </h1>
 
             </div>
@@ -32,14 +32,14 @@
                            name="texto"
                            th:value="${texto}"
                            class="form-control"
-                           placeholder="Escribe el nombre de una prenda..."
+                           th:placeholder="#{buscar.placeholder}"
                            required/>
 
                     <button type="submit"
                             class="btn btn-dark px-4">
 
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        Buscar
+                        [[#{menu.buscar}]]
 
                     </button>
 
@@ -51,7 +51,7 @@
 
                 <p th:if="${!productos.isEmpty()}">
 
-                    Resultados para
+                    [[#{buscar.resultados}]]
                     "<strong th:text="${texto}"></strong>"
 
                 </p>
@@ -62,17 +62,17 @@
                     <i class="fa-solid fa-magnifying-glass fa-3x mb-4"></i>
 
                     <h3>
-                        Sin resultados
+                        [[#{buscar.sinResultados}]]
                     </h3>
 
                     <p>
-                        No encontramos productos para esa búsqueda.
+                        [[#{buscar.noEncontramos}]]
                     </p>
 
                     <a th:href="@{/catalogo}"
                        class="btn btn-dark mt-3">
 
-                        VER CATÁLOGO
+                        [[#{menu.catalogo}]]
 
                     </a>
 
@@ -101,7 +101,7 @@
                             <span th:if="${producto.existencias == 0}"
                                   class="badge bg-dark agotado">
 
-                                AGOTADO
+                                [[#{producto.agotado}]]
 
                             </span>
 
@@ -111,17 +111,17 @@
 
                             <small class="producto-categoria"
                                    th:text="${producto.categoria.nombre}">
-                                Categoría
+                                [[#{ui.categoria}]]
                             </small>
 
                             <h5 class="card-title mt-2"
                                 th:text="${producto.nombre}">
-                                Producto
+                                [[#{ui.producto}]]
                             </h5>
 
                             <p class="card-text"
                                th:text="${producto.descripcion}">
-                                Descripción
+                                [[#{ui.descripcion}]]
                             </p>
 
                             <h5 class="precio-producto">
@@ -135,7 +135,7 @@
                                 <a th:href="@{/catalogo/producto/{id}(id=${producto.idProducto})}"
                                    class="btn btn-outline-dark btn-sm">
 
-                                    VER DETALLE →
+                                    [[#{catalogo.detalle}]]
 
                                 </a>
 

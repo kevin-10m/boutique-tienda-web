@@ -1,66 +1,65 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{general/fragmentos :: head}"></head>
 <body>
 <header th:replace="~{general/fragmentos :: header}"></header>
 <main class="container py-5">
-    <a th:href="@{/cuenta}" class="volver-catalogo">← VOLVER A MI CUENTA</a>
-    <h1 class="titulo-catalogo mt-3" th:text="|Pedido ${pedido.numero}|"></h1>
+    <a th:href="@{/cuenta}" class="volver-catalogo">[[#{ui.volver.a.mi.cuenta}]]</a>
+    <h1 class="titulo-catalogo mt-3" th:text="|${#messages.msg('ui.pedido')} ${pedido.numero}|"></h1>
     <p class="text-muted" th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></p>
 
     <p class="alert alert-success" role="status" th:if="${mensaje}" th:text="${mensaje}"></p>
     <p class="alert alert-danger" role="alert" th:if="${errorPedido}" th:text="${errorPedido}"></p>
-    <p class="alert alert-secondary" th:if="${pedido.estado.name() == 'CANCELADO'}">Este pedido fue cancelado.</p>
+    <p class="alert alert-secondary" th:if="${pedido.estado.name() == 'CANCELADO'}">[[#{ui.este.pedido.fue.cancelado}]]</p>
     <ol class="linea-estados my-4" th:unless="${pedido.estado.name() == 'CANCELADO'}">
         <li th:each="paso : ${pasos}" th:classappend="${paso.ordinal() le pedido.estado.ordinal()} ? 'completado'"
-            th:text="${paso.etiqueta}"></li>
+            th:text="${#messages.msg('estado.' + paso.name())}"></li>
     </ol>
 
     <div class="row g-4">
         <section class="col-lg-7">
             <div class="panel-claro p-4">
-                <h2 class="h5 titulo-resumen">Productos</h2>
+                <h2 class="h5 titulo-resumen">[[#{ui.productos}]]</h2>
                 <div class="d-flex justify-content-between mb-2" th:each="d : ${pedido.detalles}">
                     <div>
                         <span class="d-block" th:text="${d.nombreProducto}"></span>
-                        <small class="text-muted" th:text="|${d.cantidad} · Talla ${d.talla} · ${d.color}|"></small>
+                        <small class="text-muted" th:text="|${d.cantidad} · ${#messages.msg('ui.talla')} ${d.talla} · ${d.color}|"></small>
                     </div>
                     <span class="fw-semibold" th:insert="~{general/fragmentos :: colones(${d.importe})}"></span>
                 </div>
                 <hr>
                 <div class="d-flex justify-content-between">
-                    <span>Subtotal</span><span th:insert="~{general/fragmentos :: colones(${pedido.subtotal})}"></span>
+                    <span>[[#{ui.subtotal}]]</span><span th:insert="~{general/fragmentos :: colones(${pedido.subtotal})}"></span>
                 </div>
                 <div class="d-flex justify-content-between" th:if="${pedido.cupon}">
-                    <span th:text="|Descuento (${pedido.cupon})|"></span>
+                    <span th:text="|${#messages.msg('ui.descuento.2')} (${pedido.cupon})|"></span>
                     <span class="texto-terracota">− <span th:replace="~{general/fragmentos :: colones(${pedido.descuento})}"></span></span>
                 </div>
                 <div class="d-flex justify-content-between">
-                    <span>Envío</span><span th:insert="~{general/fragmentos :: colones(${pedido.envio})}"></span>
+                    <span>[[#{ui.envio}]]</span><span th:insert="~{general/fragmentos :: colones(${pedido.envio})}"></span>
                 </div>
                 <div class="d-flex justify-content-between mt-2">
-                    <span class="h5 titulo-resumen mb-0">Total</span>
+                    <span class="h5 titulo-resumen mb-0">[[#{ui.total}]]</span>
                     <span class="h5 fw-bold mb-0" th:insert="~{general/fragmentos :: colones(${pedido.total})}"></span>
                 </div>
             </div>
         </section>
         <section class="col-lg-5">
             <div class="producto-card p-4">
-                <h2 class="h5 titulo-resumen">Entrega y pago</h2>
+                <h2 class="h5 titulo-resumen">[[#{ui.entrega.y.pago}]]</h2>
                 <p class="mb-1" th:text="${pedido.nombre}"></p>
                 <p class="mb-1" th:text="${pedido.telefono}"></p>
-                <p class="mb-3" th:text="${pedido.entrega.name() == 'RETIRO'} ? 'Retiro en tienda' : |${pedido.direccion}, ${pedido.distrito}, ${pedido.canton}, ${pedido.provincia}|"></p>
-                <p class="mb-0" th:text="|Pago: ${pedido.metodoPago.etiqueta}|"></p>
-                <p class="mb-0" th:if="${pedido.comprobante}" th:text="|Comprobante: ${pedido.comprobante}|"></p>
+                <p class="mb-3" th:text="${pedido.entrega.name() == 'RETIRO'} ? #{ui.retiro.en.tienda} : |${pedido.direccion}, ${pedido.distrito}, ${pedido.canton}, ${pedido.provincia}|"></p>
+                <p class="mb-0" th:text="|${#messages.msg('ui.pago')}: ${#messages.msg('pago.' + pedido.metodoPago.name())}|"></p>
+                <p class="mb-0" th:if="${pedido.comprobante}" th:text="|${#messages.msg('ui.comprobante')}: ${pedido.comprobante}|"></p>
             </div>
 
             <!-- HU-23: solo los pedidos pendientes de verificación se pueden cancelar. -->
             <div class="panel-claro p-4 mt-4" th:if="${pedido.cancelablePorClienta}">
-                <h2 class="h6 titulo-resumen">¿Cambiaste de idea?</h2>
-                <p class="small text-muted">Podés cancelar este pedido mientras el pago esté pendiente de verificación.
-                    Las prendas vuelven a estar disponibles en la tienda.</p>
+                <h2 class="h6 titulo-resumen">[[#{ui.cambiaste.de.idea}]]</h2>
+                <p class="small text-muted">[[#{ui.podes.cancelar.este.pedido.mientras.el.pago.este.pendie}]]</p>
                 <button type="button" class="btn btn-outline-dark rounded-0 w-100"
-                        data-bs-toggle="modal" data-bs-target="#confirmarCancelacion">CANCELAR PEDIDO</button>
+                        data-bs-toggle="modal" data-bs-target="#confirmarCancelacion">[[#{ui.cancelar.pedido}]]</button>
             </div>
         </section>
     </div>
@@ -70,17 +69,16 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content rounded-0">
                 <div class="modal-header">
-                    <h2 class="modal-title h5 titulo-resumen" id="tituloCancelacion">Cancelar pedido</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    <h2 class="modal-title h5 titulo-resumen" id="tituloCancelacion">[[#{ui.cancelar.pedido.2}]]</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" th:aria-label="#{ui.cerrar}"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="mb-0">¿Querés cancelar el pedido <strong th:text="${pedido.numero}"></strong>?
-                        Esta acción no se puede deshacer.</p>
+                    <p class="mb-0">[[#{ui.queres.cancelar.el.pedido}]] <strong th:text="${pedido.numero}"></strong>? [[#{ui.esta.accion.no.se.puede.deshacer}]]</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-dark rounded-0" data-bs-dismiss="modal">VOLVER</button>
+                    <button type="button" class="btn btn-outline-dark rounded-0" data-bs-dismiss="modal">[[#{ui.volver}]]</button>
                     <form th:action="@{/pedidos/{n}/cancelar(n=${pedido.numero})}" method="post">
-                        <button class="btn btn-dark rounded-0">SÍ, CANCELAR</button>
+                        <button class="btn btn-dark rounded-0">[[#{ui.si.cancelar}]]</button>
                     </form>
                 </div>
             </div>

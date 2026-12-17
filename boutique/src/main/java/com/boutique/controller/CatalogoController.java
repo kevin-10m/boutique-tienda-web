@@ -4,6 +4,7 @@ import com.boutique.service.CategoriaService;
 import com.boutique.service.CarritoService;
 import com.boutique.service.ProductoService;
 import com.boutique.service.DeseoService;
+import java.math.BigDecimal;
 import java.security.Principal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -24,14 +25,22 @@ public class CatalogoController {
     private final DeseoService deseos;
 
     @GetMapping
-    public String listado(Model model) {
-
-        var productos = productoService.getProductos();
-        var categorias = categoriaService.getCategorias();
-
-        model.addAttribute("productos", productos);
-        model.addAttribute("categorias", categorias);
-
+    public String listado(
+            @RequestParam(required = false) Integer categoria,
+            @RequestParam(required = false) String talla,
+            @RequestParam(required = false) BigDecimal precioMin,
+            @RequestParam(required = false) BigDecimal precioMax,
+            @RequestParam(defaultValue = "novedad") String orden,
+            Model model) {
+        model.addAttribute("productos",
+                productoService.filtrarProductos(categoria, talla, precioMin, precioMax, orden));
+        model.addAttribute("categorias", categoriaService.getCategorias());
+        model.addAttribute("tallas", productoService.getTallasDisponibles());
+        model.addAttribute("filtroCategoria", categoria);
+        model.addAttribute("filtroTalla", talla);
+        model.addAttribute("precioMin", precioMin);
+        model.addAttribute("precioMax", precioMax);
+        model.addAttribute("orden", orden);
         return "catalogo/listado";
     }
 

@@ -324,3 +324,19 @@ body {
     max-height: 320px;
     overflow-y: auto;
 }
+
+/* Catálogo, detalle y navegación en pantallas pequeñas. */
+@media (max-width: 767.98px) {
+    .hero-boutique, .min-vh-75 { min-height: 360px; }
+    .hero-boutique h1 { font-size: 42px; }
+    .titulo-catalogo, .detalle-titulo { font-size: 36px; }
+    .titulo-seccion { font-size: 30px; }
+    .producto-imagen { height: 300px; }
+    .detalle-imagen { height: auto; max-height: 460px; object-fit: contain; }
+    .recomendado-imagen { height: 250px; }
+    .navbar-nav { gap: 0 !important; }
+}
+@media (max-width: 360px) {
+    .producto-imagen { height: 250px; }
+    .hero-boutique h1 { font-size: 34px; }
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html th:lang="${#locale.language}" xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 
     <head th:replace="~{general/fragmentos :: head}"></head>
@@ -13,7 +13,7 @@
             <div class="mb-4">
                 <a th:href="@{/catalogo}"
                    class="volver-catalogo">
-                    ← VOLVER AL CATÁLOGO
+                    ← [[#{catalogo.volver}]]
                 </a>
             </div>
 
@@ -29,20 +29,20 @@
 
                     <p class="producto-categoria mb-2"
                        th:text="${producto.categoria.nombre}">
-                        Categoría
+                        [[#{catalogo.categoria}]]
                     </p>
 
                     <h1 class="detalle-titulo"
                         th:text="${producto.nombre}">
-                        Producto
+                        [[#{ui.producto}]]
                     </h1>
 
                     <div class="mb-3" th:unless="${esAdmin}">
-                        <a th:if="${correoActual.isEmpty()}" th:href="@{/cuenta}" class="link-dark">♡ Ingresá para guardar esta prenda</a>
-                        <a th:if="${guardado}" th:href="@{/cuenta/deseos}" class="link-dark">♥ Ver en mi lista de deseos</a>
+                        <a th:if="${correoActual.isEmpty()}" th:href="@{/cuenta}" class="link-dark">♡ [[#{detalle.iniciarGuardar}]]</a>
+                        <a th:if="${guardado}" th:href="@{/cuenta/deseos}" class="link-dark">♥ [[#{detalle.verDeseos}]]</a>
                         <form th:if="${!correoActual.isEmpty() and !guardado}" method="post"
                               th:action="@{/cuenta/deseos/{id}(id=${producto.idProducto})}">
-                            <button class="btn btn-outline-dark rounded-pill">♡ Guardar en mi lista de deseos</button>
+                            <button class="btn btn-outline-dark rounded-pill">♡ [[#{detalle.guardarDeseos}]]</button>
                         </form>
                     </div>
                     <h3 class="detalle-precio">
@@ -51,45 +51,44 @@
 
                     <p class="detalle-descripcion"
                        th:text="${producto.descripcion}">
-                        Descripción
+                        [[#{ui.descripcion}]]
                     </p>
 
                     <div class="mt-4">
                         <p th:if="${producto.existencias > 0}"
                            class="text-success">
                             <i class="fa-solid fa-check"></i>
-                            <span th:text="${producto.existencias + ' unidades disponibles'}">
+                            <span th:text="|${producto.existencias} ${#messages.msg('producto.unidades')}|">
                             </span>
                         </p>
                         <p th:if="${producto.existencias == 0}"
                            class="text-danger">
-                            <strong>Producto agotado</strong>
+                            <strong>[[#{producto.agotado}]]</strong>
                         </p>
                     </div>
 
+                    <div class="mb-3">
+                        <button type="button" class="btn btn-link p-0 text-decoration-underline text-dark fw-semibold"
+                                data-bs-toggle="modal" data-bs-target="#modalGuiaTallas">
+                            📏 [[#{detalle.guiaTallas}]]
+                        </button>
+                    </div>
                     <form th:if="${!variantes.isEmpty()}" th:action="@{/carrito/agregar}" method="post">
-                        
-                        <!-- HU-09: Botón de la Guía de Tallas añadido aquí -->
-                        <div class="mb-3">
-                            <button type="button" class="btn btn-link p-0 text-decoration-underline text-dark fw-semibold" data-bs-toggle="modal" data-bs-target="#modalGuiaTallas">
-                                📏 Consultar guía de tallas
-                            </button>
-                        </div>
 
-                        <label for="variante" class="form-label">Talla y color</label>
+                        <label for="variante" class="form-label">[[#{detalle.tallaColor}]]</label>
                         <select id="variante" name="varianteId" class="form-select" required>
-                            <option value="">Elegí una combinación</option>
+                            <option value="">[[#{detalle.elegirCombinacion}]]</option>
                             <option th:each="v : ${variantes}" th:value="${v.id}"
                                     th:with="stock=${v.existencias lt producto.existencias ? v.existencias : producto.existencias}"
                                     th:disabled="${stock == 0}" th:attr="data-stock=${stock}"
                                     th:text="|${v.talla} · ${v.color} (${stock} disponibles)|"></option>
                         </select>
-                        <label for="cantidad" class="form-label mt-3">Cantidad</label>
+                        <label for="cantidad" class="form-label mt-3">[[#{detalle.cantidad}]]</label>
                         <input id="cantidad" type="number" class="form-control" name="cantidad" value="1" min="1" required>
-                        <button th:if="${!correoActual.isEmpty()}" id="agregar" class="btn btn-dark mt-3" disabled>Añadir al carrito</button>
-                        <a th:if="${correoActual.isEmpty()}" th:href="@{/cuenta}" class="btn btn-outline-dark mt-3">Iniciar sesión para comprar</a>
+                        <button th:if="${!correoActual.isEmpty()}" id="agregar" class="btn btn-dark mt-3" disabled>[[#{detalle.agregarCarrito}]]</button>
+                        <a th:if="${correoActual.isEmpty()}" th:href="@{/cuenta}" class="btn btn-outline-dark mt-3">[[#{detalle.iniciarComprar}]]</a>
                     </form>
-                    <p th:if="${variantes.isEmpty()}" class="text-muted">Sin tallas y colores disponibles.</p>
+                    <p th:if="${variantes.isEmpty()}" class="text-muted">[[#{detalle.sinTallas}]]</p>
                 </div>
 
             </div>
@@ -99,17 +98,17 @@
               <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                   <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="modalGuiaTallasLabel">Guía de Tallas</h5>
+                    <h5 class="modal-title fw-bold" id="modalGuiaTallasLabel">[[#{detalle.guiaTallas}]]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                   </div>
                   <div class="modal-body">
                     <table class="table table-bordered text-center align-middle">
                       <thead class="table-light">
                         <tr>
-                          <th>Talla</th>
-                          <th>Busto (cm)</th>
-                          <th>Cintura (cm)</th>
-                          <th>Cadera (cm)</th>
+                          <th>[[#{detalle.talla}]]</th>
+                          <th>[[#{detalle.busto}]]</th>
+                          <th>[[#{detalle.cintura}]]</th>
+                          <th>[[#{detalle.cadera}]]</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -135,7 +134,7 @@
                     </table>
                   </div>
                   <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">[[#{accion.cerrar}]]</button>
                   </div>
                 </div>
               </div>
@@ -145,7 +144,7 @@
                      th:if="${!recomendados.isEmpty()}">
 
                 <h2 class="titulo-seccion mb-4">
-                    También te puede gustar
+                    [[#{detalle.recomendados}]]
                 </h2>
 
                 <div class="row g-4">
@@ -166,7 +165,7 @@
                             <div class="card-body">
 
                                 <h5 th:text="${recomendado.nombre}">
-                                    Producto
+                                    [[#{ui.producto}]]
                                 </h5>
 
                                 <p class="precio-producto">
@@ -176,7 +175,7 @@
                                 <a th:href="@{/catalogo/producto/{id}(id=${recomendado.idProducto})}"
                                    class="btn btn-outline-dark btn-sm">
 
-                                    VER DETALLE →
+                                    [[#{catalogo.detalle}]]
 
                                 </a>
 

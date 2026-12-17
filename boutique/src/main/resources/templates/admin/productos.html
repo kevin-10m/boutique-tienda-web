@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{general/fragmentos :: head}"></head>
 <body>
 <header th:replace="~{general/fragmentos :: adminHeader}"></header>
 <main class="container py-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <h1 class="titulo-catalogo mb-0">Productos</h1>
-            <p class="text-muted mb-0">Gestión del inventario y catálogo</p>
+            <h1 class="titulo-catalogo mb-0">[[#{ui.productos}]]</h1>
+            <p class="text-muted mb-0">[[#{ui.gestion.del.inventario.y.catalogo}]]</p>
         </div>
-        <a th:href="@{/admin/productos/nuevo}" class="btn btn-dark rounded-0">+ AGREGAR PRODUCTO</a>
+        <a th:href="@{/admin/productos/nuevo}" class="btn btn-dark rounded-0">[[#{ui.agregar.producto}]]</a>
     </div>
     <p class="alert alert-success" th:if="${mensaje}" th:text="${mensaje}"></p>
     <div class="table-responsive">
         <table class="table align-middle bg-white">
             <thead class="table-light">
-            <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Existencias</th><th>Acciones</th></tr>
+            <tr><th>[[#{ui.producto}]]</th><th>[[#{ui.categoria}]]</th><th>[[#{ui.precio.2}]]</th><th>[[#{ui.existencias}]]</th><th>[[#{ui.acciones}]]</th></tr>
             </thead>
             <tbody>
             <tr th:each="p : ${productos}">
@@ -33,9 +33,9 @@
                 <td class="fw-bold" th:classappend="${p.existencias le 3} ? 'text-danger'" th:text="${p.existencias}"></td>
                 <td>
                     <div class="d-flex gap-2">
-                        <a th:href="@{/admin/productos/{id}/editar(id=${p.idProducto})}" class="btn btn-outline-dark btn-sm">Editar</a>
+                        <a th:href="@{/admin/productos/{id}/editar(id=${p.idProducto})}" class="btn btn-outline-dark btn-sm">[[#{ui.editar}]]</a>
                         <form th:action="@{/admin/productos/{id}/eliminar(id=${p.idProducto})}" method="post">
-                            <button class="btn btn-outline-danger btn-sm">Eliminar</button>
+                            <button class="btn btn-outline-danger btn-sm">[[#{ui.eliminar}]]</button>
                         </form>
                     </div>
                 </td>
