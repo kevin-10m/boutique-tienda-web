@@ -309,3 +309,18 @@ body {
     color: #3f362f;
     font-weight: 600;
 }
+
+/* HU-29: contenedores de los gráficos de reportes (Chart.js necesita una altura fija). */
+.grafico {
+    position: relative;
+    height: 260px;
+}
+
+.grafico-alto {
+    height: 300px;
+}
+
+.tabla-reporte {
+    max-height: 320px;
+    overflow-y: auto;
+}

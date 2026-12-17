@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: adminHeader}"></header>
+<main class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <h1 class="titulo-catalogo mb-0">Reportes de ventas</h1>
+            <p class="text-muted mb-0"
+               th:text="|Del ${#temporals.format(reporte.desde, 'dd/MM/yyyy')} al ${#temporals.format(reporte.hasta, 'dd/MM/yyyy')}|"></p>
+        </div>
+        <a class="btn btn-outline-dark rounded-0"
+           th:href="@{/admin/reportes/ventas.csv(desde=${reporte.desde}, hasta=${reporte.hasta})}">
+            <i class="fa-solid fa-download me-1"></i> DESCARGAR CSV
+        </a>
+    </div>
+
+    <!-- Filtros: rangos rápidos y rango personalizado en una sola fila. -->
+    <div class="panel-claro p-3 mb-4">
+        <form th:action="@{/admin/reportes}" method="get" class="row g-2 align-items-end">
+            <div class="col-12 col-lg-auto d-flex flex-wrap gap-2">
+                <a th:each="r : ${rapidos}" class="btn btn-sm rounded-0"
+                   th:classappend="${r.desde == reporte.desde and r.hasta == reporte.hasta} ? 'btn-dark' : 'btn-outline-dark'"
+                   th:href="@{/admin/reportes(desde=${r.desde}, hasta=${r.hasta})}"
+                   th:text="${r.etiqueta}"></a>
+            </div>
+            <div class="col-6 col-lg-auto ms-lg-auto">
+                <label for="desde" class="form-label small mb-1">Desde</label>
+                <input id="desde" name="desde" type="date" class="form-control form-control-sm"
+                       th:value="${reporte.desde}" th:max="${hoy}" required>
+            </div>
+            <div class="col-6 col-lg-auto">
+                <label for="hasta" class="form-label small mb-1">Hasta</label>
+                <input id="hasta" name="hasta" type="date" class="form-control form-control-sm"
+                       th:value="${reporte.hasta}" th:max="${hoy}" required>
+            </div>
+            <div class="col-12 col-lg-auto">
+                <button class="btn btn-dark btn-sm rounded-0 w-100">APLICAR</button>
+            </div>
+        </form>
+    </div>
+
+    <p class="alert alert-danger" role="alert" th:if="${errorReporte}" th:text="${errorReporte}"></p>
+
+    <!-- Indicadores principales -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="producto-card p-3 h-100">
+                <small class="d-block text-muted">Total vendido</small>
+                <strong class="h4 titulo-resumen" th:insert="~{general/fragmentos :: colones(${reporte.totalVendido})}"></strong>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="producto-card p-3 h-100">
+                <small class="d-block text-muted">Pedidos vendidos</small>
+                <strong class="h4 titulo-resumen" th:text="${reporte.pedidosVendidos}"></strong>
+                <small class="d-block text-muted" th:text="|${reporte.unidadesVendidas} prendas|"></small>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="producto-card p-3 h-100">
+                <small class="d-block text-muted">Ticket promedio</small>
+                <strong class="h4 titulo-resumen" th:insert="~{general/fragmentos :: colones(${reporte.ticketPromedio})}"></strong>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="producto-card p-3 h-100">
+                <small class="d-block text-muted">Pendientes · Cancelados</small>
+                <strong class="h4 titulo-resumen" th:text="|${reporte.pedidosPendientes} · ${reporte.pedidosCancelados}|"></strong>
+            </div>
+        </div>
+    </div>
+
+    <p class="small text-muted">Se cuentan como venta los pedidos pagados, enviados o entregados. Los pendientes de
+        verificación y los cancelados no suman al total.</p>
+
+    <div th:if="${reporte.sinPedidos}" class="panel-claro p-4 text-center">
+        No hay pedidos en este rango de fechas.
+    </div>
+
+    <div th:unless="${reporte.sinPedidos}">
+        <div class="row g-4 mb-4">
+            <section class="col-12">
+                <div class="producto-card p-4">
+                    <h2 class="h5 titulo-resumen">Ventas por día</h2>
+                    <div class="grafico grafico-alto">
+                        <canvas id="graficoDias" role="img" aria-label="Gráfico de barras con el monto vendido por día"></canvas>
+                    </div>
+                </div>
+            </section>
+            <section class="col-lg-6">
+                <div class="producto-card p-4 h-100">
+                    <h2 class="h5 titulo-resumen mb-0">Ventas por categoría</h2>
+                    <small class="text-muted">Monto de prendas, antes de descuentos y envío</small>
+                    <div class="grafico mt-2">
+                        <canvas id="graficoCategorias" role="img" aria-label="Gráfico de barras con las ventas por categoría"></canvas>
+                    </div>
+                </div>
+            </section>
+            <section class="col-lg-6">
+                <div class="producto-card p-4 h-100">
+                    <h2 class="h5 titulo-resumen mb-0">Pedidos por estado</h2>
+                    <small class="text-muted">Todos los pedidos del rango</small>
+                    <div class="grafico mt-2">
+                        <canvas id="graficoEstados" role="img" aria-label="Gráfico de barras con la cantidad de pedidos por estado"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="row g-4">
+            <section class="col-lg-5">
+                <div class="panel-claro p-4 h-100">
+                    <h2 class="h5 titulo-resumen">Productos más vendidos</h2>
+                    <p th:if="${reporte.productosMasVendidos.isEmpty()}" class="mb-0 text-muted">Todavía no hay ventas confirmadas.</p>
+                    <table class="table table-sm align-middle mb-0" th:unless="${reporte.productosMasVendidos.isEmpty()}">
+                        <thead><tr><th>Producto</th><th class="text-end">Unid.</th><th class="text-end">Monto</th></tr></thead>
+                        <tbody>
+                        <tr th:each="p : ${reporte.productosMasVendidos}">
+                            <td th:text="${p.nombre}"></td>
+                            <td class="text-end" th:text="${p.unidades}"></td>
+                            <td class="text-end" th:insert="~{general/fragmentos :: colones(${p.monto})}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="col-lg-7">
+                <div class="producto-card p-4 h-100">
+                    <h2 class="h5 titulo-resumen">Pedidos del período</h2>
+                    <div class="table-responsive tabla-reporte">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead class="table-light"><tr><th>N.º pedido</th><th>Fecha</th><th>Estado</th><th class="text-end">Total</th></tr></thead>
+                            <tbody>
+                            <tr th:each="p : ${reporte.pedidos}">
+                                <td class="fw-semibold text-nowrap" th:text="${p.numero}"></td>
+                                <td class="text-nowrap" th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy')}"></td>
+                                <td><span class="badge rounded-0" th:classappend="${p.estado.estilo}" th:text="${p.estado.etiqueta}"></span></td>
+                                <td class="text-end text-nowrap" th:insert="~{general/fragmentos :: colones(${p.total})}"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+<script th:src="@{/webjars/chart.js/dist/chart.umd.min.js}"></script>
+<script th:inline="javascript">
+    const datosReporte = {
+        dias: { etiquetas: /*[[${diasEtiquetas}]]*/ [], montos: /*[[${diasMontos}]]*/ [] },
+        categorias: { etiquetas: /*[[${categoriasEtiquetas}]]*/ [], montos: /*[[${categoriasMontos}]]*/ [] },
+        estados: { etiquetas: /*[[${estadosEtiquetas}]]*/ [], conteo: /*[[${estadosConteo}]]*/ [] }
+    };
+</script>
+<script th:src="@{/js/reportes.js}"></script>
+</body>
+</html>
