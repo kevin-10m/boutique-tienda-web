@@ -65,3 +65,15 @@ La pasarela es simulada y los datos de tarjeta no se guardan. Para enviar correo
 ### Base de datos
 
 Las ocho tablas son `categoria`, `producto`, `variante`, `clienta`, `linea_carrito`, `cupon`, `pedido` y `detalle_pedido`. La tabla transaccional es `pedido`, junto con su detalle.
+
+### Pedidos y reportes (HU-23, HU-29)
+
+**Cancelar pedidos pendientes (HU-23).** Desde *Mi cuenta → pedido*, la clienta puede cancelar un pedido mientras siga *Pendiente de verificación* (pago SINPE sin verificar). Al cancelar, las unidades vuelven a la variante y al producto. Un pedido pagado, enviado o entregado ya no se cancela desde la tienda; eso lo gestiona el administrador. La cancelación es una sola sentencia condicional (`PedidoRepository.marcarCancelado`), así que si la clienta y el administrador cancelan a la vez, el inventario se devuelve una sola vez.
+
+Para probarlo: ingresá como clienta, comprá con SINPE Móvil y abrí el pedido desde *Mi cuenta*.
+
+**Reportes de ventas (HU-29).** En *Admin → Reportes* (`/admin/reportes`) se elige un rango de fechas (máximo un año) y se ven el total vendido, los pedidos vendidos, el ticket promedio, las ventas por día y por categoría, los pedidos por estado y los productos más vendidos. El botón *Descargar CSV* exporta los pedidos del rango para abrirlos en Excel. Solo cuentan como venta los pedidos pagados, enviados o entregados. `data.sql` carga ocho pedidos históricos de ejemplo para que el reporte tenga datos desde el inicio.
+
+**Tecnología investigada: Chart.js.** Los gráficos usan [Chart.js](https://www.chartjs.org/) 4.5, incluido como WebJar (`org.webjars.npm:chart.js`) igual que Bootstrap, así que funciona sin internet. El controlador pasa listas simples a la vista y Thymeleaf las convierte a JavaScript; `static/js/reportes.js` arma los gráficos.
+
+**Roles.** Todo lo que está bajo `/admin/**` exige el rol ADMIN (`SeguridadConfig`). Una clienta recibe *403* si intenta entrar, y solo puede ver o cancelar sus propios pedidos. Las pruebas de `PedidosReportesTests` verifican estas reglas.
