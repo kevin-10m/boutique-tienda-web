@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Boutique</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" th:href="@{/}">Boutique</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" th:href="@{/}">Catálogo</a>
+                <a class="nav-link active" th:href="@{/contacto}">Contacto</a>
+                <a class="nav-link" th:href="@{/cuenta}">Mi cuenta</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h1 class="h4 mb-2">Enviar consulta a la tienda</h1>
+                        <p class="text-muted small mb-4">
+                            ¿Tenés dudas sobre tallas, disponibilidad, envíos o tu compra? Escribinos y te ayudamos.
+                        </p>
+
+                        <div th:if="${exito}" class="alert alert-success" role="alert" th:text="${exito}"></div>
+
+                        <form th:action="@{/contacto}" th:object="${consulta}" method="post" novalidate>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre completo</label>
+                                <input id="nombre" type="text" class="form-control"
+                                       th:field="*{nombre}"
+                                       th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''"
+                                       placeholder="Ej. Ana Rodríguez">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input id="correo" type="email" class="form-control"
+                                       th:field="*{correo}"
+                                       th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid' : ''"
+                                       placeholder="ana@correo.com">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="asunto" class="form-label">Asunto</label>
+                                <input id="asunto" type="text" class="form-control"
+                                       th:field="*{asunto}"
+                                       th:classappend="${#fields.hasErrors('asunto')} ? 'is-invalid' : ''"
+                                       placeholder="Ej. Consulta sobre talla o envío">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('asunto')}" th:errors="*{asunto}"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea id="mensaje" rows="5" class="form-control"
+                                          th:field="*{mensaje}"
+                                          th:classappend="${#fields.hasErrors('mensaje')} ? 'is-invalid' : ''"
+                                          placeholder="Contanos en qué te podemos ayudar..."></textarea>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a th:href="@{/}" class="btn btn-outline-secondary">Volver a la tienda</a>
+                                <button type="submit" class="btn btn-dark">Enviar consulta</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
