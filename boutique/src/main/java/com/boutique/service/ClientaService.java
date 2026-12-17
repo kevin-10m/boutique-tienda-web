@@ -1,6 +1,7 @@
 package com.boutique.service;
 
 import com.boutique.domain.Clienta;
+import com.boutique.domain.PerfilForm;
 import com.boutique.repository.ClientaRepository;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,17 @@ public class ClientaService implements UserDetailsService {
     public Clienta buscar(String correo) {
         return clientas.findByCorreo(correo)
                 .orElseThrow(() -> new UsernameNotFoundException("Cuenta desconocida"));
+    }
+
+    @Transactional
+    public void actualizarPerfil(String correo, PerfilForm datos) {
+        var c = clientas.bloquearPorCorreo(correo);
+        c.setNombre(datos.nombre().strip());
+        c.setTelefono(datos.telefono().strip());
+        c.setProvincia(datos.provincia());
+        c.setCanton(datos.canton().strip());
+        c.setDistrito(datos.distrito().strip());
+        c.setDireccion(datos.direccion().strip());
     }
 
     @Override

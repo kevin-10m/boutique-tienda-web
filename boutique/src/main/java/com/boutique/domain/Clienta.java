@@ -19,6 +19,10 @@ public class Clienta {
     @Column(nullable = false)
     private String claveHash;
 
+    @Column(length = 64, unique = true)
+    private String recuperacionHash;
+    private java.time.Instant recuperacionHasta;
+
     @Column(nullable = false, length = 20)
     @ColumnDefault("'CLIENTA'")
     private String rol = "CLIENTA";

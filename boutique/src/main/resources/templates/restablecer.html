@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container py-5">
+    <section class="panel-claro p-4 col-lg-8 mx-auto">
+        <h1 class="h2">Crear nueva contraseña</h1>
+        <p>Usá al menos 8 caracteres y hasta 72 bytes.</p>
+        <p class="alert alert-danger" th:if="${error}">Revisá la longitud y que ambas contraseñas coincidan.</p>
+        <form th:action="@{/auth/restablecer}" method="post">
+            <input type="hidden" name="codigo" th:value="${codigo}">
+            <label for="clave">Nueva contraseña</label>
+            <input id="clave" name="clave" class="form-control mb-3" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            <label for="confirmar">Confirmar contraseña</label>
+            <input id="confirmar" name="confirmar" class="form-control mb-3" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            <button class="btn btn-dark">Guardar contraseña</button>
+        </form>
+        <a class="d-inline-block mt-3 link-dark" th:href="@{/cuenta}">Volver a mi cuenta</a>
+    </section>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>

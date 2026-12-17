@@ -55,4 +55,28 @@ public class CorreoService {
             log.warn("No se pudo enviar la confirmación del pedido {}", pedido.getNumero(), error);
         }
     }
+
+    @Value("${boutique.url:http://localhost:8080}")
+    private String url;
+
+    @org.springframework.transaction.event.TransactionalEventListener
+    public void enviarRecuperacion(RecuperacionService.Solicitud solicitud) {
+        var servidor = remitente.getIfAvailable();
+        if (servidor == null || servidorCorreo.isBlank()) {
+            log.warn("Configurá el servidor SMTP para enviar enlaces de recuperación.");
+            return;
+        }
+        var mensaje = new SimpleMailMessage();
+        mensaje.setFrom(direccionRemitente);
+        mensaje.setTo(solicitud.correo());
+        mensaje.setSubject("Boutique | Restablecer contraseña");
+        mensaje.setText("Usá este enlace en los próximos 15 minutos para crear tu nueva contraseña:\n"
+                + url + "/auth/restablecer?codigo=" + solicitud.codigo()
+                + "\nSi no solicitaste el cambio, ignorá este correo.");
+        try {
+            servidor.send(mensaje);
+        } catch (MailException ex) {
+            log.warn("No se pudo enviar el correo de recuperación.");
+        }
+    }
 }
