@@ -1,45 +1,45 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{general/fragmentos :: head}"></head>
 <body>
 <header th:replace="~{general/fragmentos :: header}"></header>
 <main class="container py-5">
     <section class="panel-claro p-4 col-lg-8 mx-auto">
-        <h1 class="h2 titulo-resumen">Editar perfil</h1>
-        <p>Usaremos estos datos para completar tu próxima compra.</p>
+        <h1 class="h2 titulo-resumen">[[#{ui.editar.perfil}]]</h1>
+        <p>[[#{ui.usaremos.estos.datos.para.completar.tu.proxima.compra}]]</p>
         <form method="post" th:action="@{/cuenta/perfil}" th:object="${datos}" class="row g-3">
             <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger" role="alert">
-                Revisá los campos marcados. El teléfono debe tener entre 8 y 15 dígitos.
+                [[#{ui.revisa.los.campos.marcados.el.telefono.debe.tener.entre}]]
             </div>
             <div class="col-md-7">
-                <label for="nombre">Nombre completo</label>
+                <label for="nombre">[[#{ui.nombre.completo}]]</label>
                 <input class="form-control" th:field="*{nombre}" th:errorclass="is-invalid" maxlength="120" autocomplete="name" required>
             </div>
             <div class="col-md-5">
-                <label for="telefono">Teléfono</label>
+                <label for="telefono">[[#{ui.telefono}]]</label>
                 <input class="form-control" type="tel" th:field="*{telefono}" th:errorclass="is-invalid" maxlength="20" autocomplete="tel" required>
             </div>
             <div class="col-md-4">
-                <label for="provincia">Provincia</label>
+                <label for="provincia">[[#{ui.provincia}]]</label>
                 <select class="form-select" th:field="*{provincia}" th:errorclass="is-invalid" required>
-                    <option value="">Elegí la provincia</option>
+                    <option value="">[[#{ui.elegi.la.provincia}]]</option>
                     <option th:each="p : ${provincias}" th:value="${p}" th:text="${p}"></option>
                 </select>
             </div>
             <div class="col-md-4">
-                <label for="canton">Cantón</label>
+                <label for="canton">[[#{ui.canton}]]</label>
                 <input class="form-control" th:field="*{canton}" th:errorclass="is-invalid" maxlength="60" required>
             </div>
             <div class="col-md-4">
-                <label for="distrito">Distrito</label>
+                <label for="distrito">[[#{ui.distrito}]]</label>
                 <input class="form-control" th:field="*{distrito}" th:errorclass="is-invalid" maxlength="60" required>
             </div>
             <div class="col-12">
-                <label for="direccion">Dirección exacta</label>
+                <label for="direccion">[[#{ui.direccion.exacta}]]</label>
                 <textarea class="form-control" th:field="*{direccion}" th:errorclass="is-invalid" maxlength="300" required></textarea>
             </div>
-            <div><button class="btn btn-dark">Guardar cambios</button>
-                <a class="btn btn-link link-dark" th:href="@{/cuenta}">Cancelar</a></div>
+            <div><button class="btn btn-dark">[[#{ui.guardar.cambios}]]</button>
+                <a class="btn btn-link link-dark" th:href="@{/cuenta}">[[#{ui.cancelar}]]</a></div>
         </form>
     </section>
 </main>

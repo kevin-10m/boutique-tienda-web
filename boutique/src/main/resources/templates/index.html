@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html th:lang="${#locale.language}" xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 
     <head th:replace="~{general/fragmentos :: head}"></head>
@@ -17,20 +17,20 @@
                         <div class="col-lg-7">
 
                             <p class="temporada">
-                                TEMPORADA 2026
+                                [[#{inicio.temporada}]]
                             </p>
 
                             <h1>
-                                Nueva colección
+                                [[#{inicio.coleccion}]]
                             </h1>
 
                             <p class="hero-texto">
-                                Piezas atemporales en tonos cálidos
+                                [[#{inicio.descripcion}]]
                             </p>
 
                             <a href="#categorias"
                                class="btn btn-boutique">
-                                VER CATÁLOGO →
+                                [[#{menu.catalogo}]] →
                             </a>
 
                         </div>
@@ -44,7 +44,7 @@
 
                 <div class="text-center mb-5">
                     <h2 class="titulo-seccion">
-                        Explora nuestras categorías
+                        [[#{inicio.categorias}]]
                     </h2>
                 </div>
 
@@ -53,7 +53,7 @@
                     <div class="col-md-4">
                         <div class="categoria-card categoria-vestidos">
                             <div>
-                                <h3>Vestidos</h3>
+                                <h3>[[#{inicio.vestidos}]]</h3>
                                 <a href="#">
                                     VER →
                                 </a>
@@ -64,7 +64,7 @@
                     <div class="col-md-4">
                         <div class="categoria-card categoria-blusas">
                             <div>
-                                <h3>Blusas</h3>
+                                <h3>[[#{inicio.blusas}]]</h3>
                                 <a href="#">
                                     VER →
                                 </a>
@@ -75,7 +75,7 @@
                     <div class="col-md-4">
                         <div class="categoria-card categoria-accesorios">
                             <div>
-                                <h3>Accesorios</h3>
+                                <h3>[[#{inicio.accesorios}]]</h3>
                                 <a href="#">
                                     VER →
                                 </a>

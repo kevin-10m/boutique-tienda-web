@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{general/fragmentos :: head}"></head>
 <body>
 <header th:replace="~{general/fragmentos :: header}"></header>
 <main class="container py-5">
-    <h1 class="titulo-catalogo">Tu carrito</h1>
-    <a th:href="@{/catalogo}" class="volver-catalogo">← SEGUIR COMPRANDO</a>
+    <h1 class="titulo-catalogo">[[#{ui.tu.carrito}]]</h1>
+    <a th:href="@{/catalogo}" class="volver-catalogo">[[#{ui.seguir.comprando}]]</a>
     <p class="alert alert-success mt-3" th:if="${mensaje}" th:text="${mensaje}"></p>
     <p class="alert alert-danger mt-3" role="alert" th:if="${errorCarrito}" th:text="${errorCarrito}"></p>
-    <p class="mt-4" th:if="${resumen.lineas.isEmpty()}">Tu carrito está vacío.</p>
+    <p class="mt-4" th:if="${resumen.lineas.isEmpty()}">[[#{ui.tu.carrito.esta.vacio}]]</p>
 
     <div class="row g-4 mt-1" th:unless="${resumen.lineas.isEmpty()}">
         <section class="col-lg-8">
@@ -19,15 +19,15 @@
                         <h2 class="h5 titulo-resumen mb-1" th:text="${l.variante.producto.nombre}"></h2>
                         <p class="text-muted small" th:text="|Talla ${l.variante.talla} · ${l.variante.color}|"></p>
                         <form th:action="@{/carrito/{id}/cantidad(id=${l.id})}" method="post" class="d-flex gap-2 selector-cantidad">
-                            <input type="number" min="1" required name="cantidad" aria-label="Cantidad" class="form-control form-control-sm"
+                            <input type="number" min="1" required name="cantidad" th:aria-label="#{ui.cantidad}" class="form-control form-control-sm"
                                    th:value="${l.cantidad}" th:max="${l.variante.existencias}">
-                            <button class="btn btn-outline-dark btn-sm">Actualizar</button>
+                            <button class="btn btn-outline-dark btn-sm">[[#{ui.actualizar}]]</button>
                         </form>
                     </div>
                     <div class="text-end">
                         <p class="fw-bold mb-2"><span th:replace="~{general/fragmentos :: colones(${l.importe})}"></span></p>
                         <form th:action="@{/carrito/{id}/eliminar(id=${l.id})}" method="post">
-                            <button class="btn btn-link btn-sm text-muted p-0">× Eliminar</button>
+                            <button class="btn btn-link btn-sm text-muted p-0">[[#{ui.eliminar.2}]]</button>
                         </form>
                     </div>
                 </div>
@@ -35,20 +35,20 @@
 
             <div class="panel-claro p-3">
                 <form th:action="@{/carrito/cupon}" method="post" class="d-flex flex-wrap align-items-center gap-2">
-                    <label for="codigo" class="mb-0 small text-uppercase">Cupón de descuento</label>
+                    <label for="codigo" class="mb-0 small text-uppercase">[[#{ui.cupon.de.descuento}]]</label>
                     <input id="codigo" name="codigo" class="form-control form-control-sm flex-grow-1 campo-cupon" maxlength="20" required>
-                    <button class="btn btn-outline-dark btn-sm">Aplicar</button>
+                    <button class="btn btn-outline-dark btn-sm">[[#{ui.aplicar.2}]]</button>
                 </form>
                 <form th:if="${resumen.cupon}" th:action="@{/carrito/cupon/quitar}" method="post" class="mt-2">
                     <span class="small" th:text="|Cupón aplicado: ${resumen.cupon}|"></span>
-                    <button class="btn btn-link btn-sm p-0 ms-2">Quitar</button>
+                    <button class="btn btn-link btn-sm p-0 ms-2">[[#{ui.quitar}]]</button>
                 </form>
             </div>
         </section>
 
         <aside class="col-lg-4">
             <div th:replace="~{general/fragmentos :: resumenCompra(${resumen})}"></div>
-            <a th:href="@{/checkout}" class="btn btn-boutique w-100 mt-3">CONTINUAR AL PAGO →</a>
+            <a th:href="@{/checkout}" class="btn btn-boutique w-100 mt-3">[[#{ui.continuar.al.pago}]]</a>
         </aside>
     </div>
 </main>

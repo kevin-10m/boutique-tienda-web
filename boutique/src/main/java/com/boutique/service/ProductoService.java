@@ -6,7 +6,10 @@ import com.boutique.domain.Variante;
 import com.boutique.repository.CategoriaRepository;
 import com.boutique.repository.ProductoRepository;
 import com.boutique.repository.VarianteRepository;
+import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +27,35 @@ public class ProductoService {
     @Transactional(readOnly = true)
     public List<Producto> getProductos() {
         return productoRepository.findByActivoTrueOrderByNombreAsc();
+    }
+
+    @Transactional(readOnly = true)
+    public List<String> getTallasDisponibles() {
+        return varianteRepository.tallasDisponibles();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Producto> filtrarProductos(Integer categoria, String talla,
+            BigDecimal precioMin, BigDecimal precioMax, String orden) {
+        Set<Integer> conTalla = talla == null || talla.isBlank() ? null
+                : new HashSet<>(varianteRepository.productosConTalla(talla));
+
+        Comparator<Producto> comparador;
+        if ("precio-asc".equals(orden)) {
+            comparador = Comparator.comparing(Producto::getPrecioFinal);
+        } else if ("precio-desc".equals(orden)) {
+            comparador = Comparator.comparing(Producto::getPrecioFinal).reversed();
+        } else {
+            comparador = Comparator.comparing(Producto::getIdProducto).reversed();
+        }
+        return getProductos().stream()
+                .filter(p -> categoria == null
+                        || p.getCategoria().getIdCategoria().equals(categoria))
+                .filter(p -> conTalla == null || conTalla.contains(p.getIdProducto()))
+                .filter(p -> precioMin == null || p.getPrecioFinal().compareTo(precioMin) >= 0)
+                .filter(p -> precioMax == null || p.getPrecioFinal().compareTo(precioMax) <= 0)
+                .sorted(comparador)
+                .toList();
     }
 
     @Transactional(readOnly = true)

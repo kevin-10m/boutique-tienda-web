@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html th:lang="${#locale.language}" xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 
     <head th:fragment="head">
@@ -8,6 +8,7 @@
               content="width=device-width, initial-scale=1.0"/>
 
         <title>Boutique</title>
+        <script defer th:src="@{/js/idioma.js}"></script>
 
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="stylesheet"
@@ -53,40 +54,40 @@
                             <li class="nav-item">
                                 <a class="nav-link"
                                    th:href="@{/}">
-                                    INICIO
+                                    [[#{menu.inicio}]]
                                 </a>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link"
                                    th:href="@{/catalogo}">
-                                    CATÁLOGO
+                                    [[#{menu.catalogo}]]
                                 </a>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link"
                                    th:href="@{/catalogo/ofertas}">
-                                    OFERTAS
+                                    [[#{menu.ofertas}]]
                                 </a>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link"
                                    th:href="@{/catalogo/buscar}">
-                                    BUSCAR
+                                    [[#{menu.buscar}]]
                                 </a>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link" th:href="@{/cuenta}">
-                                    CUENTA
+                                    [[#{menu.cuenta}]]
                                 </a>
                             </li>
 
                             <li class="nav-item" th:if="${esAdmin}">
                                 <a class="nav-link" th:href="@{/admin/productos}">
-                                    ADMIN
+                                    [[#{menu.admin}]]
                                 </a>
                             </li>
 
@@ -98,10 +99,19 @@
 
                             <li class="nav-item">
                                 <a class="nav-link" th:href="@{/carrito}">
-                                    CARRITO <span class="badge bg-dark" th:text="${unidadesCarrito}">0</span>
+                                    [[#{menu.carrito}]] <span class="badge bg-dark" th:text="${unidadesCarrito}">0</span>
                                 </a>
                             </li>
 
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false"
+                                   th:text="#{menu.idioma}">[[#{ui.idioma}]]</a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="#" data-idioma="es">Español</a></li>
+                                    <li><a class="dropdown-item" href="#" data-idioma="en">English</a></li>
+                                </ul>
+                            </li>
                         </ul>
 
                     </div>
@@ -115,20 +125,20 @@
         <span th:fragment="colones(monto)" th:text="|₡ ${#numbers.formatDecimal(monto,1,'WHITESPACE',0,'POINT')}|"></span>
 
         <div th:fragment="resumenCompra(r)" class="panel-claro p-4">
-            <h2 class="h5 titulo-resumen mb-3">Resumen</h2>
+            <h2 class="h5 titulo-resumen mb-3">[[#{ui.resumen}]]</h2>
             <dl class="row mb-0">
-                <dt class="col-6 fw-normal">Subtotal</dt>
+                <dt class="col-6 fw-normal">[[#{ui.subtotal}]]</dt>
                 <dd class="col-6 text-end fw-semibold"><span th:replace="~{general/fragmentos :: colones(${r.subtotal})}"></span></dd>
-                <dt class="col-6 fw-normal" th:if="${r.cupon}">Descuento</dt>
+                <dt class="col-6 fw-normal" th:if="${r.cupon}">[[#{ui.descuento.2}]]</dt>
                 <dd class="col-6 text-end fw-semibold texto-terracota" th:if="${r.cupon}">
                     − <span th:replace="~{general/fragmentos :: colones(${r.descuento})}"></span>
                 </dd>
-                <dt class="col-6 fw-normal">Envío</dt>
+                <dt class="col-6 fw-normal">[[#{ui.envio}]]</dt>
                 <dd class="col-6 text-end fw-semibold"><span id="montoEnvio" th:insert="~{general/fragmentos :: colones(${r.envio})}"></span></dd>
             </dl>
             <hr>
             <div class="d-flex justify-content-between align-items-center">
-                <span class="h5 titulo-resumen mb-0">Total</span>
+                <span class="h5 titulo-resumen mb-0">[[#{ui.total}]]</span>
                 <span class="h5 fw-bold mb-0" id="montoTotal" th:insert="~{general/fragmentos :: colones(${r.total})}"></span>
             </div>
         </div>
@@ -148,12 +158,12 @@
                     </button>
                     <div class="collapse navbar-collapse" id="menuAdmin">
                         <ul class="navbar-nav mx-auto gap-md-3">
-                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/productos}">PRODUCTOS</a></li>
-                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/pedidos}">PEDIDOS</a></li>
-                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/cupones}">CUPONES</a></li>
-                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/reportes}">REPORTES</a></li>
+                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/productos}">[[#{menu.productos}]]</a></li>
+                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/pedidos}">[[#{menu.pedidos}]]</a></li>
+                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/cupones}">[[#{menu.cupones}]]</a></li>
+                            <li class="nav-item"><a class="nav-link text-white" th:href="@{/admin/reportes}">[[#{menu.reportes}]]</a></li>
                         </ul>
-                        <a class="nav-link text-white" th:href="@{/}">VER TIENDA</a>
+                        <a class="nav-link text-white" th:href="@{/}">[[#{menu.verTienda}]]</a>
                     </div>
                 </div>
             </nav>

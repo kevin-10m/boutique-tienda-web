@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{general/fragmentos :: head}"></head>
 <body>
 <header th:replace="~{general/fragmentos :: header}"></header>
 <main class="container py-5">
-    <a th:href="@{/cuenta}" class="link-dark">← Mi cuenta</a>
-    <h1 class="my-4 titulo-resumen">Mi lista de deseos</h1>
-    <p th:if="${param.guardado}" class="alert alert-success">Prenda guardada en tu lista.</p>
-    <p th:if="${param.inactivo}" class="alert alert-warning">Esta prenda ya no está disponible.</p>
-    <p th:if="${prendas.isEmpty()}">Todavía no guardaste prendas. Tocá el corazón en la ficha de un producto para verlo acá.</p>
+    <a th:href="@{/cuenta}" class="link-dark">[[#{ui.mi.cuenta.2}]]</a>
+    <h1 class="my-4 titulo-resumen">[[#{ui.mi.lista.de.deseos}]]</h1>
+    <p th:if="${param.guardado}" class="alert alert-success">[[#{ui.prenda.guardada.en.tu.lista}]]</p>
+    <p th:if="${param.inactivo}" class="alert alert-warning">[[#{ui.esta.prenda.ya.no.esta.disponible}]]</p>
+    <p th:if="${prendas.isEmpty()}">[[#{ui.todavia.no.guardaste.prendas.toca.el.corazon.en.la.fich}]]</p>
     <div class="row g-4">
         <article class="col-sm-6 col-lg-4" th:each="item : ${prendas}" th:with="p=${item.producto}">
             <div class="card producto-card h-100 p-3">
                 <img class="w-100 object-fit-cover rounded" style="aspect-ratio:4/5" th:src="${p.imagen}" th:alt="${p.nombre}">
                 <h2 class="h5 mt-3" th:text="${p.nombre}"></h2>
                 <p><span th:replace="~{general/fragmentos :: precio(${p})}"></span></p>
-                <p th:if="${item.opciones.isEmpty()}" class="text-muted">Sin disponibilidad</p>
+                <p th:if="${item.opciones.isEmpty()}" class="text-muted">[[#{ui.sin.disponibilidad}]]</p>
                 <form th:unless="${item.opciones.isEmpty()}" th:action="@{/carrito/agregar}" method="post">
                     <input type="hidden" name="cantidad" value="1">
-                    <select name="varianteId" class="form-select mb-2" aria-label="Talla y color" required>
-                        <option value="">Elegí talla y color</option>
+                    <select name="varianteId" class="form-select mb-2" th:aria-label="#{ui.talla.y.color}" required>
+                        <option value="">[[#{ui.elegi.talla.y.color}]]</option>
                         <option th:each="v : ${item.opciones}" th:value="${v.id}" th:text="|${v.talla} · ${v.color}|"></option>
                     </select>
-                    <button class="btn btn-dark w-100">Añadir al carrito</button>
+                    <button class="btn btn-dark w-100">[[#{ui.anadir.al.carrito}]]</button>
                 </form>
                 <form method="post" th:action="@{/cuenta/deseos/{id}/quitar(id=${p.idProducto})}" class="mt-auto">
-                    <button class="btn btn-link link-dark px-0">Quitar de la lista</button>
+                    <button class="btn btn-link link-dark px-0">[[#{ui.quitar.de.la.lista}]]</button>
                 </form>
             </div>
         </article>
     </div>
-    <a class="btn btn-outline-dark mt-4" th:href="@{/catalogo}">Seguir viendo el catálogo</a>
+    <a class="btn btn-outline-dark mt-4" th:href="@{/catalogo}">[[#{ui.seguir.viendo.el.catalogo}]]</a>
 </main>
 <footer th:replace="~{general/fragmentos :: footer}"></footer>
 </body>

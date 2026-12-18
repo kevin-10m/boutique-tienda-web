@@ -10,6 +10,19 @@ import org.springframework.data.repository.query.Param;
 public interface VarianteRepository extends JpaRepository<Variante, Long> {
     List<Variante> findByProductoIdProductoOrderByTallaAscColorAsc(Integer idProducto);
 
+    @Query("""
+           SELECT DISTINCT v.producto.idProducto FROM Variante v
+           WHERE LOWER(v.talla) = LOWER(:talla) AND v.existencias > 0
+           """)
+    List<Integer> productosConTalla(@Param("talla") String talla);
+
+    @Query("""
+           SELECT DISTINCT v.talla FROM Variante v
+           WHERE v.existencias > 0 AND v.producto.activo = true
+           ORDER BY v.talla
+           """)
+    List<String> tallasDisponibles();
+
     /** Solo descuenta si alcanza, para que dos compras simultáneas no vendan de más. */
     @Modifying
     @Query("""
